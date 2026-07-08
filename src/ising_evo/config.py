@@ -149,6 +149,7 @@ class OutputConfig:
     save_npz: bool = True
     save_png: bool = True
     save_json_meta: bool = True
+    checkpoint_every: int = 20  # 每 N 个测量点增量落盘(断点续跑)
 
 
 @dataclass

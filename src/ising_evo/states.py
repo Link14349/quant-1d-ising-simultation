@@ -18,6 +18,7 @@ from typing import Literal
 import torch
 
 from .backend import get_device, torch_dtype_complex, torch_dtype_float
+from .config import InitialStateConfig
 from .hamiltonian import IsingHamiltonian
 
 
@@ -179,3 +180,44 @@ def ground_state_energy(
     """基态能量 ⟨ψ_0|H|ψ_0⟩。"""
     psi = ground_state(ham, seed=seed, lanczos_tol=lanczos_tol)
     return ham.expect_energy(psi).item()
+
+
+def build_initial_state(
+    cfg: InitialStateConfig,
+    ham: IsingHamiltonian,
+    seed: int = 0,
+) -> torch.Tensor:
+    """按 ``InitialStateConfig`` 构造初态。"""
+    n = ham.n
+    device = str(ham._device)
+    params = cfg.params or {}
+
+    if cfg.type == "product":
+        if "pattern" in params:
+            return pattern_state(n, params["pattern"], device=device)
+        theta = params.get("theta", 0.0)
+        phi = params.get("phi", 0.0)
+        return product_state(n, thetas=theta, phis=phi, device=device)
+
+    if cfg.type == "ground":
+        return ground_state(ham, seed=seed)
+
+    if cfg.type == "eigenstate":
+        if ham.n > 12:
+            raise ValueError("eigenstate 初态仅支持 n<=12(需稠密 eigh)")
+        index = int(params.get("index", 0))
+        H = ham.dense_H()
+        _, evecs = torch.linalg.eigh(H)
+        if index < 0 or index >= ham.dim:
+            raise ValueError(f"eigenstate index 越界: {index}")
+        psi = evecs[:, index]
+        return psi / torch.linalg.vector_norm(psi)
+
+    if cfg.type == "custom":
+        amps = params.get("amplitudes")
+        if amps is None:
+            raise ValueError("custom 初态需提供 params.amplitudes")
+        return custom_state(amps, device=device)
+
+    raise ValueError(f"未知初态类型 {cfg.type!r}")
+

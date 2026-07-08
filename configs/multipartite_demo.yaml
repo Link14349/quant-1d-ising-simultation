@@ -1,0 +1,35 @@
+# 四分划分 + 两两互信息演示
+name: multipartite_demo
+seed: 2
+
+model:
+  n: 8
+  J: 1.0
+  h_x: 1.0
+  h_z: 0.0
+  bc: obc
+
+initial_state:
+  type: product
+  params:
+    pattern: plus
+
+evolution:
+  method: krylov
+  t_max: 2.0
+  n_steps: 20
+  krylov_tol: 1.0e-12
+
+measurements:
+  - name: block01
+    subset: [0, 1]
+    entropy: vn
+    alphas: []
+
+multipartite:
+  partition: [[0, 1], [2, 3], [4, 5], [6, 7]]
+  compute_mutual_info: true
+
+output:
+  out_dir: results/multipartite_demo
+  checkpoint_every: 10

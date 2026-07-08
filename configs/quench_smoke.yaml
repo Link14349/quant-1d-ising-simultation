@@ -1,0 +1,35 @@
+# 快速 smoke 测试(n=6, 少步数,供 CI/单元测试)
+name: quench_smoke
+seed: 0
+
+model:
+  n: 6
+  J: 1.0
+  h_x: 1.0
+  h_z: 0.0
+  bc: obc
+
+initial_state:
+  type: product
+  params:
+    pattern: all_up
+
+evolution:
+  method: krylov
+  t_max: 2.0
+  n_steps: 20
+  krylov_tol: 1.0e-12
+
+measurements:
+  - name: halfchain_vn
+    subset: [0, 1, 2]
+    entropy: vn
+    alphas: []
+  - name: halfchain
+    subset: [0, 1, 2]
+    entropy: renyi
+    alphas: [2.0]
+
+output:
+  out_dir: results/quench_smoke
+  checkpoint_every: 10

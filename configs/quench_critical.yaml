@@ -1,0 +1,45 @@
+# 临界 quench: |↑…↑⟩ 在 h_x=J (h_z=0) 下演化,观察半链熵线性增长→饱和
+name: quench_critical
+seed: 0
+
+model:
+  n: 12
+  J: 1.0
+  h_x: 1.0
+  h_z: 0.0
+  bc: obc
+
+initial_state:
+  type: product
+  params:
+    pattern: all_up
+
+evolution:
+  method: krylov
+  t_max: 10.0
+  n_steps: 100
+  krylov_tol: 1.0e-12
+  trotter_dt: 0.01
+
+measurements:
+  - name: halfchain_vn
+    subset: [0, 1, 2, 3, 4, 5]
+    entropy: vn
+    alphas: []
+  - name: halfchain
+    subset: [0, 1, 2, 3, 4, 5]
+    entropy: renyi
+    alphas: [2.0]
+
+monitor:
+  norm_tol: 1.0e-8
+  energy_rel_tol: 1.0e-6
+  check_every: 1
+  raise_on_violation: false
+
+output:
+  out_dir: results/quench_critical
+  save_npz: true
+  save_png: true
+  save_json_meta: true
+  checkpoint_every: 25

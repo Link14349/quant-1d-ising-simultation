@@ -1,0 +1,31 @@
+# Néel 初态 quench: 同一临界横场 Ising
+name: neel_quench
+seed: 1
+
+model:
+  n: 10
+  J: 1.0
+  h_x: 1.0
+  h_z: 0.0
+  bc: obc
+
+initial_state:
+  type: product
+  params:
+    pattern: neel
+
+evolution:
+  method: krylov
+  t_max: 8.0
+  n_steps: 80
+  krylov_tol: 1.0e-12
+
+measurements:
+  - name: halfchain_vn
+    subset: [0, 1, 2, 3, 4]
+    entropy: vn
+    alphas: []
+
+output:
+  out_dir: results/neel_quench
+  checkpoint_every: 20

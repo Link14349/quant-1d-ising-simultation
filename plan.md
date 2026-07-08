@@ -62,10 +62,10 @@
 
 ## 阶段 4:实验主循环与可视化
 
-- [ ] `runner.py`:演化—测量循环;结果(时间格点 × 各测量量)存 npz + 元数据 json;**断点续跑建议实现**(每 N 个测量点增量落盘,重跑时从最后落盘点继续——调试期反复跑同一 config 时收益明显)。
-- [ ] `plotting.py`:熵-时间曲线(多划分/多 α 同图或分图)、可观测量曲线、能量漂移诊断图;Agg 后端,导出 PNG(300 dpi)。
-- [ ] `scripts/run.py` CLI 入口。
-- [ ] 示例配置:
+- [x] `runner.py`:演化—测量循环;结果(时间格点 × 各测量量)存 npz + 元数据 json;**断点续跑建议实现**(每 N 个测量点增量落盘,重跑时从最后落盘点继续——调试期反复跑同一 config 时收益明显)。
+- [x] `plotting.py`:熵-时间曲线(多划分/多 α 同图或分图)、可观测量曲线、能量漂移诊断图;Agg 后端,导出 PNG(300 dpi)。
+- [x] `scripts/run.py` CLI 入口。
+- [x] 示例配置:
   - `quench_critical.yaml`:全上态 quench 到 h_x = J(临界),看半链熵线性增长→饱和;
   - `neel_quench.yaml`:Néel 态 quench;
   - `multipartite_demo.yaml`:四分划分 + 互信息。
