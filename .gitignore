@@ -1,0 +1,18 @@
+# 结果与缓存不入库(见 AGENTS.md 第四节)
+results/
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# 编辑器/系统杂物
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# 数据/图二进制安全网(results/ 已覆盖,此处防误提交到仓库其它位置)
+*.npz
+*.npy
+*.png
