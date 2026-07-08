@@ -7,6 +7,16 @@
 """
 
 from .backend import DEFAULT_DTYPE, get_device, get_dtype, set_device
+from .evolve import (
+    EigenPropagator,
+    EvolutionMonitor,
+    KrylovPropagator,
+    TrotterPropagator,
+    evolve_trajectory,
+    fidelity,
+    make_propagator,
+    propagate,
+)
 from .hamiltonian import IsingHamiltonian, make_hamiltonian
 from .states import (
     custom_state,
@@ -28,6 +38,14 @@ __all__ = [
     "ground_state_energy",
     "pattern_state",
     "product_state",
+    "EigenPropagator",
+    "EvolutionMonitor",
+    "KrylovPropagator",
+    "TrotterPropagator",
+    "evolve_trajectory",
+    "fidelity",
+    "make_propagator",
+    "propagate",
 ]
 
 __version__ = "0.0.1"
