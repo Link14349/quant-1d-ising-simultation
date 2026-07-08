@@ -19,12 +19,12 @@
 
 ## 阶段 1:哈密顿量与初始态
 
-- [ ] `hamiltonian.py`:
+- [x] `hamiltonian.py`:
   - matrix-free `apply_H(psi)`:σ^z σ^z 与 h_z σ^z 项均为对角,**合并预计算为单一对角向量**(diag = diag_zz + diag_z,一次逐元素乘);σ^x 项为比特翻转(index 位运算 / gather 实现,GPU 友好);
   - 耦合范围:**本期 J/h_x/h_z 为标量**;接口按"可广播为长度 n 的数组"设计(参数进函数后立即 broadcast 成数组再用),为逐格点不均匀留好落点,但不在本期实现/测试数组输入;
   - 小 n (≤12) 稠密构造 `dense_H()`,仅用于验证与本征分解演化。
-- [ ] `states.py`:直积态(任意单格点方向,θ/φ 参数化)、Néel、|+⟩^n、基态(小 n 稠密 eigh;n>12 用 Lanczos 求最低本征态)、用户自定义振幅数组。
-- [ ] 测试:apply_H 与 dense_H 一致(n=4..10 随机态);与 QuTiP 的 H 矩阵逐元素一致;OBC/PBC 各自验证。
+- [x] `states.py`:直积态(任意单格点方向,θ/φ 参数化)、Néel、|+⟩^n、基态(小 n 稠密 eigh;n>12 用 Lanczos 求最低本征态)、用户自定义振幅数组。
+- [x] 测试:apply_H 与 dense_H 一致(n=4..10 随机态);与 QuTiP 的 H 矩阵逐元素一致;OBC/PBC 各自验证。
 
 **DoD**:n=10 基态能量与 QuTiP 相差 < 1e-10。
 

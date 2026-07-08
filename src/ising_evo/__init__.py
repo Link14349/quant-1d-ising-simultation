@@ -7,12 +7,27 @@
 """
 
 from .backend import DEFAULT_DTYPE, get_device, get_dtype, set_device
+from .hamiltonian import IsingHamiltonian, make_hamiltonian
+from .states import (
+    custom_state,
+    ground_state,
+    ground_state_energy,
+    pattern_state,
+    product_state,
+)
 
 __all__ = [
     "DEFAULT_DTYPE",
     "get_device",
     "get_dtype",
     "set_device",
+    "IsingHamiltonian",
+    "make_hamiltonian",
+    "custom_state",
+    "ground_state",
+    "ground_state_energy",
+    "pattern_state",
+    "product_state",
 ]
 
 __version__ = "0.0.1"
