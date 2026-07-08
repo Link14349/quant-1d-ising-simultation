@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ising_evo"
+version = "0.0.1"
+description = "一维量子 Ising 模型精确态矢量时间演化与纠缠熵测量"
+readme = "introduction.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ising agent" }]
+dependencies = [
+    "torch>=2.5",
+    "numpy>=1.26",
+    "opt-einsum>=3.3",
+    "pyyaml>=6.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-mock>=3.12",
+    "qutip>=5,<6",
+]
+
+[project.scripts]
+ising-run = "ising_evo.run:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "physics: 物理基准测试(解析值/QuTiP 交叉验证,见 AGENTS.md 第五节)",
+]
+filterwarnings = [
+    "error::UserWarning",
+]

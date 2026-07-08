@@ -1,0 +1,18 @@
+"""ising_evo: 一维量子 Ising 模型精确态矢量演化与纠缠熵测量。
+
+后端约定(见 AGENTS.md 第一节、第二节):
+- 全程 complex128 / float64;
+- device 自动选择(cuda 可用则 cuda,否则 cpu),全项目 device/dtype
+  统一从 `ising_evo.backend` 获取,不得写死 `.cuda()`。
+"""
+
+from .backend import DEFAULT_DTYPE, get_device, get_dtype, set_device
+
+__all__ = [
+    "DEFAULT_DTYPE",
+    "get_device",
+    "get_dtype",
+    "set_device",
+]
+
+__version__ = "0.0.1"

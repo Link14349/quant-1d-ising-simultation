@@ -4,16 +4,16 @@
 
 ## 阶段 0:项目骨架与后端抽象
 
-- [ ] `git init`,建立 `.gitignore`(results/、__pycache__/、.venv/ 等,清单见 AGENTS.md 第四节),首个 commit 提交三份文档;此后按 AGENTS.md 的 git 约定小步提交,每完成一个阶段打 `stage-N` tag。
-- [ ] 建立目录结构(见 introduction.md),`pyproject.toml`(包名 `ising_evo`;QuTiP 为可选 dev 依赖并**锁定大版本** `qutip>=5,<6`,测试代码按 5.x API 编写),pytest 配置。
-- [ ] `backend.py` 后端单一配置点:`device = "cuda" if available else "cpu"`,dtype 统一 complex128;**全项目 device/dtype 只从此处获取**。
-- [ ] `config.py` YAML 配置 schema(dataclass),字段与推荐默认值:
+- [x] `git init`,建立 `.gitignore`(results/、__pycache__/、.venv/ 等,清单见 AGENTS.md 第四节),首个 commit 提交三份文档;此后按 AGENTS.md 的 git 约定小步提交,每完成一个阶段打 `stage-N` tag。
+- [x] 建立目录结构(见 introduction.md),`pyproject.toml`(包名 `ising_evo`;QuTiP 为可选 dev 依赖并**锁定大版本** `qutip>=5,<6`,测试代码按 5.x API 编写),pytest 配置。
+- [x] `backend.py` 后端单一配置点:`device = "cuda" if available else "cpu"`,dtype 统一 complex128;**全项目 device/dtype 只从此处获取**。
+- [x] `config.py` YAML 配置 schema(dataclass),字段与推荐默认值:
   - 模型:`n, J=1.0, h_x=1.0, h_z=0.0, bc="obc"`(本期 J/h_x/h_z 为标量,见阶段 1);
   - 初始态:类型 + 参数;
   - 演化:`method="krylov"`, `t_max=20.0`, `n_steps=200`(测量间隔数,测量间隔 dt=t_max/n_steps=0.1);**测量点定义为 `t_k = k·dt, k=0..n_steps`(含 t=0 初态,共 n_steps+1 个点)**——quench 实验需要 t=0 初值,且 npz 时间轴长度固定为 n_steps+1;**Krylov 容差与 Trotter 步长是不同概念,分开字段**:`krylov_tol=1e-12`(每步传播误差)、`trotter_dt=0.01`(仅 method="trotter" 时使用,内部细分步长,从一测量点到下一测量点需 dt/trotter_dt 个子步);
   - `seed: int = 0`:随机初态、Lanczos 起始向量等一切随机性从 seed 派生(可复现性要求);
   - 测量列表(每项 = 划分 + 熵类型 + α/q 列表)、监控阈值(默认见阶段 2)、输出目录。
-- [ ] 测试 device 约定:默认在 CPU 上跑全部测试;检测到 CUDA 时物理基准测试(`-m physics`)在 cuda 上再跑一遍,保证双通。
+- [x] 测试 device 约定:默认在 CPU 上跑全部测试;检测到 CUDA 时物理基准测试(`-m physics`)在 cuda 上再跑一遍,保证双通。
 
 **DoD**:空跑一个 config,生成输出目录与元数据 json。
 

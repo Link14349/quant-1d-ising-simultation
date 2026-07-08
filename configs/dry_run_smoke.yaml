@@ -1,0 +1,42 @@
+# 示例配置:最小空跑(阶段 0 DoD 验证用)
+# 真实演化/测量在阶段 4 接入;此配置用于验证 config 加载 + 输出目录 + meta.json。
+name: dry_run_smoke
+seed: 0
+
+model:
+  n: 4
+  J: 1.0
+  h_x: 1.0
+  h_z: 0.0
+  bc: obc
+
+initial_state:
+  type: product
+  params:
+    pattern: all_up
+
+evolution:
+  method: krylov
+  t_max: 1.0
+  n_steps: 4
+  krylov_tol: 1.0e-12
+  trotter_dt: 0.01
+
+measurements:
+  - name: half
+    subset: [0, 1]
+    entropy: vn
+    alphas: []
+
+monitor:
+  norm_tol: 1.0e-8
+  energy_rel_tol: 1.0e-6
+  energy_abs_floor: 1.0e-12
+  check_every: 1
+  raise_on_violation: false
+
+output:
+  out_dir: results/dry_run_smoke
+  save_npz: true
+  save_png: true
+  save_json_meta: true
