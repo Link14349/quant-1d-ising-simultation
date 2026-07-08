@@ -44,14 +44,14 @@
 
 ## 阶段 3:纠缠熵(核心)
 
-- [ ] `entropy.py`:
+- [x] `entropy.py`:
   - `reduced_density_matrix(psi, subset)`:psi reshape 为 (2,)^n,子集轴前置,合并为 (2^|A|, 2^|B|) 矩阵 M,ρ_A = M M†;**|A| > n/2 时自动换用补集**(纯态谱相同,Rényi/Tsallis 只依赖谱);
   - 谱途径:对 M 做 SVD → 奇异值平方 = ρ_A 谱 → 任意 α 的 Rényi / Tsallis 一次谱多次求值;
   - 收缩途径(整数 α ≥ 2):Tr ρ_A^α 直接写成 psi 的 2α 副本 einsum,由 opt_einsum 求路径;**收缩表达式与路径暴露为用户可自定义接口**(默认自动,允许传入 einsum 串 + path);
   - **收缩途径规模防线**:好的路径(先缩掉补集指标得 ρ_A 再链乘)中间张量 ≤ 2^(2·min(|A|,|Ā|)) 元素,本身安全;危险在坏路径——naive 全外积是 2^(αn) 元素(α=2, n=16 即 68 GB)。因此:默认路径一律经 opt_einsum 并设 `memory_limit`(**单位为元素数,非字节**;默认 CPU 2^26 ≈ 1 GB complex128,有 CUDA 时 config 可上调到 2^28~2^29);**用户自定义 path 也过同一中间张量规模检查**,超限报错并提示回退;非整数 α 或超限时自动回退谱途径;
   - 熵函数:`renyi(spectrum_or_trace, alpha)`(α→1 用 von Neumann 分支)、`tsallis(..., q)`;
   - 多分:`multipartite(psi, partition)` → 各块熵;两两互信息 I(A_i:A_j) = S_i + S_j − S_ij 作为**config 开关项**(默认开启;S_ij 的并集若超半链自动用补集,n≤16 下成本可忽略);其它组合量允许用户注册回调。
-- [ ] 测试(关键正确性关卡):
+- [x] 测试(关键正确性关卡):
   - Bell 态 / GHZ / W 态的各熵解析值。注:三者纠缠谱都有简单闭式,任意 α 都可直接对照——Bell/GHZ 半切谱 {1/2, 1/2};W 态任意 k 格点子集谱 {k/n, (n−k)/n}(因 ρ_A = (k/n)|W_k⟩⟨W_k| + ((n−k)/n)|0…0⟩⟨0…0|),不需要找多项式根;
   - 直积态一切划分熵 = 0;
   - 谱途径 vs 收缩途径一致(整数 α);

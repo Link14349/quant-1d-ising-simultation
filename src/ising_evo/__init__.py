@@ -7,6 +7,16 @@
 """
 
 from .backend import DEFAULT_DTYPE, get_device, get_dtype, set_device
+from .entropy import (
+    compute_entropy,
+    multipartite,
+    reduced_density_matrix,
+    renyi,
+    schmidt_spectrum,
+    trace_rho_power,
+    tsallis,
+    von_neumann,
+)
 from .evolve import (
     EigenPropagator,
     EvolutionMonitor,
@@ -38,6 +48,14 @@ __all__ = [
     "ground_state_energy",
     "pattern_state",
     "product_state",
+    "compute_entropy",
+    "multipartite",
+    "reduced_density_matrix",
+    "renyi",
+    "schmidt_spectrum",
+    "trace_rho_power",
+    "tsallis",
+    "von_neumann",
     "EigenPropagator",
     "EvolutionMonitor",
     "KrylovPropagator",
