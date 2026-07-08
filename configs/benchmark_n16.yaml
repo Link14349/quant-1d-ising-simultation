@@ -1,0 +1,44 @@
+# 阶段 5 DoD: n=16 完整实验(200 测量点 + 半链 S_vN/S_2)
+name: benchmark_n16
+seed: 0
+
+model:
+  n: 16
+  J: 1.0
+  h_x: 1.0
+  h_z: 0.0
+  bc: obc
+
+initial_state:
+  type: product
+  params:
+    pattern: all_up
+
+evolution:
+  method: krylov
+  t_max: 20.0
+  n_steps: 200
+  krylov_tol: 1.0e-12
+
+measurements:
+  - name: halfchain_vn
+    subset: [0, 1, 2, 3, 4, 5, 6, 7]
+    entropy: vn
+    alphas: []
+  - name: halfchain
+    subset: [0, 1, 2, 3, 4, 5, 6, 7]
+    entropy: renyi
+    alphas: [2.0]
+
+monitor:
+  norm_tol: 1.0e-8
+  energy_rel_tol: 1.0e-6
+  check_every: 1
+  raise_on_violation: false
+
+output:
+  out_dir: results/benchmark_n16
+  checkpoint_every: 50
+
+# A100 上可适当上调收缩 memory_limit
+memory_limit_elements: 268435456
