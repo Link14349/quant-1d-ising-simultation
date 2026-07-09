@@ -1,0 +1,43 @@
+# |+⟩^{⊗16} 初态, 纯纵场 (h_x=0, 仅 h_z), OBC
+name: plus_longitudinal_n16
+seed: 0
+
+model:
+  n: 16
+  J: 1.0
+  h_x: 0.0
+  h_z: 1.0
+  bc: obc
+
+initial_state:
+  type: product
+  params:
+    pattern: plus
+
+evolution:
+  method: krylov
+  t_max: 20.0
+  n_steps: 200
+  krylov_tol: 1.0e-12
+
+measurements:
+  - name: halfchain_vn
+    subset: [0, 1, 2, 3, 4, 5, 6, 7]
+    entropy: vn
+    alphas: []
+  - name: halfchain
+    subset: [0, 1, 2, 3, 4, 5, 6, 7]
+    entropy: renyi
+    alphas: [2.0]
+
+monitor:
+  norm_tol: 1.0e-8
+  energy_rel_tol: 1.0e-6
+  check_every: 1
+  raise_on_violation: false
+
+output:
+  out_dir: reports/plus_hz_n16
+  checkpoint_every: 50
+
+memory_limit_elements: 268435456

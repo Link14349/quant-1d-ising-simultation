@@ -1,0 +1,83 @@
+{
+  "name": "plus_longitudinal_n16",
+  "ising_evo_version": "0.0.1",
+  "commit_hash": "5cdbebcdcb92741e910b107cad69d2735afcb5a4",
+  "config": {
+    "name": "plus_longitudinal_n16",
+    "model": {
+      "n": 16,
+      "J": 1.0,
+      "h_x": 0.0,
+      "h_z": 1.0,
+      "bc": "obc"
+    },
+    "initial_state": {
+      "type": "product",
+      "params": {
+        "pattern": "plus"
+      }
+    },
+    "evolution": {
+      "method": "krylov",
+      "t_max": 20.0,
+      "n_steps": 200,
+      "krylov_tol": 1e-12,
+      "trotter_dt": 0.01,
+      "_model_n": 16
+    },
+    "measurements": [
+      {
+        "name": "halfchain_vn",
+        "subset": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "entropy": "vn",
+        "alphas": []
+      },
+      {
+        "name": "halfchain",
+        "subset": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "entropy": "renyi",
+        "alphas": [
+          2.0
+        ]
+      }
+    ],
+    "multipartite": null,
+    "monitor": {
+      "norm_tol": 1e-08,
+      "energy_rel_tol": 1e-06,
+      "energy_abs_floor": 1e-12,
+      "check_every": 1,
+      "raise_on_violation": false
+    },
+    "output": {
+      "out_dir": "reports/plus_hz_n16",
+      "save_npz": true,
+      "save_png": true,
+      "save_json_meta": true,
+      "checkpoint_every": 50
+    },
+    "seed": 0,
+    "memory_limit_elements": 268435456
+  },
+  "n_steps_completed": 200,
+  "e0": -1.2212453270876722e-15,
+  "final_energy": -1.2151391004522338e-13
+}

@@ -16,8 +16,8 @@ initial_state:
 
 evolution:
   method: krylov
-  t_max: 8.0
-  n_steps: 80
+  t_max: 20.0
+  n_steps: 200
   krylov_tol: 1.0e-12
 
 measurements:
@@ -28,4 +28,4 @@ measurements:
 
 output:
   out_dir: results/neel_quench
-  checkpoint_every: 20
+  checkpoint_every: 50

@@ -16,8 +16,8 @@ initial_state:
 
 evolution:
   method: krylov
-  t_max: 2.0
-  n_steps: 20
+  t_max: 20.0
+  n_steps: 200
   krylov_tol: 1.0e-12
 
 measurements:
@@ -32,4 +32,4 @@ multipartite:
 
 output:
   out_dir: results/multipartite_demo
-  checkpoint_every: 10
+  checkpoint_every: 50

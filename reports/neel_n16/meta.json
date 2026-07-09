@@ -1,0 +1,83 @@
+{
+  "name": "neel_critical_n16",
+  "ising_evo_version": "0.0.1",
+  "commit_hash": "5cdbebcdcb92741e910b107cad69d2735afcb5a4",
+  "config": {
+    "name": "neel_critical_n16",
+    "model": {
+      "n": 16,
+      "J": 1.0,
+      "h_x": 1.0,
+      "h_z": 0.0,
+      "bc": "obc"
+    },
+    "initial_state": {
+      "type": "product",
+      "params": {
+        "pattern": "neel"
+      }
+    },
+    "evolution": {
+      "method": "krylov",
+      "t_max": 100.0,
+      "n_steps": 1000,
+      "krylov_tol": 1e-12,
+      "trotter_dt": 0.01,
+      "_model_n": 16
+    },
+    "measurements": [
+      {
+        "name": "halfchain_vn",
+        "subset": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "entropy": "vn",
+        "alphas": []
+      },
+      {
+        "name": "halfchain",
+        "subset": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "entropy": "renyi",
+        "alphas": [
+          2.0
+        ]
+      }
+    ],
+    "multipartite": null,
+    "monitor": {
+      "norm_tol": 1e-08,
+      "energy_rel_tol": 1e-06,
+      "energy_abs_floor": 1e-12,
+      "check_every": 1,
+      "raise_on_violation": false
+    },
+    "output": {
+      "out_dir": "reports/neel_n16",
+      "save_npz": true,
+      "save_png": true,
+      "save_json_meta": true,
+      "checkpoint_every": 250
+    },
+    "seed": 1,
+    "memory_limit_elements": 268435456
+  },
+  "n_steps_completed": 1000,
+  "e0": 15.0,
+  "final_energy": 14.999999999999627
+}

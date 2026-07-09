@@ -16,8 +16,8 @@ initial_state:
 
 evolution:
   method: krylov
-  t_max: 10.0
-  n_steps: 100
+  t_max: 20.0
+  n_steps: 200
   krylov_tol: 1.0e-12
   trotter_dt: 0.01
 
@@ -42,4 +42,4 @@ output:
   save_npz: true
   save_png: true
   save_json_meta: true
-  checkpoint_every: 25
+  checkpoint_every: 50

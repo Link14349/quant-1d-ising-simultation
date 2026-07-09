@@ -1,0 +1,43 @@
+# Néel 初态, 临界横场 quench (h_x=J, h_z=0), n=16, OBC
+name: neel_critical_n16
+seed: 1
+
+model:
+  n: 16
+  J: 1.0
+  h_x: 1.0
+  h_z: 0.0
+  bc: obc
+
+initial_state:
+  type: product
+  params:
+    pattern: neel
+
+evolution:
+  method: krylov
+  t_max: 100.0
+  n_steps: 1000
+  krylov_tol: 1.0e-12
+
+measurements:
+  - name: halfchain_vn
+    subset: [0, 1, 2, 3, 4, 5, 6, 7]
+    entropy: vn
+    alphas: []
+  - name: halfchain
+    subset: [0, 1, 2, 3, 4, 5, 6, 7]
+    entropy: renyi
+    alphas: [2.0]
+
+monitor:
+  norm_tol: 1.0e-8
+  energy_rel_tol: 1.0e-6
+  check_every: 1
+  raise_on_violation: false
+
+output:
+  out_dir: reports/neel_n16
+  checkpoint_every: 250
+
+memory_limit_elements: 268435456

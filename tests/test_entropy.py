@@ -69,6 +69,14 @@ def test_product_state_zero_entropy():
         assert von_neumann(schmidt_spectrum(psi, subset, n=4)) == pytest.approx(0.0, abs=1e-12)
 
 
+def test_von_neumann_nonnegative_when_dominant_eigenvalue_exceeds_one():
+    """RDM 数值误差致 λ≈1+ε 时,未归一化谱会使 S_vN 为负;须 clamp 到 0。"""
+    import torch
+
+    spec = torch.tensor([1.0 + 1e-14], dtype=torch.float64)
+    assert von_neumann(spec) == pytest.approx(0.0, abs=1e-10)
+
+
 @pytest.mark.parametrize("alpha", [2, 3])
 def test_spectrum_vs_contraction(alpha: int):
     psi = ghz_state(4, "cpu")

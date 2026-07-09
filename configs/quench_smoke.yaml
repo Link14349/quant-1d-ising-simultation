@@ -1,4 +1,4 @@
-# 快速 smoke 测试(n=6, 少步数,供 CI/单元测试)
+# quench smoke(n=6); 与全系列统一 t_max=20, n_steps=200
 name: quench_smoke
 seed: 0
 
@@ -16,8 +16,8 @@ initial_state:
 
 evolution:
   method: krylov
-  t_max: 2.0
-  n_steps: 20
+  t_max: 20.0
+  n_steps: 200
   krylov_tol: 1.0e-12
 
 measurements:
@@ -32,4 +32,4 @@ measurements:
 
 output:
   out_dir: results/quench_smoke
-  checkpoint_every: 10
+  checkpoint_every: 50

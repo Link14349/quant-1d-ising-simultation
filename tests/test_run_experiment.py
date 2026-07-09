@@ -109,4 +109,4 @@ def test_checkpoint_resume_from_partial(tmp_path: Path):
 def test_load_quench_smoke_yaml():
     cfg = load_config(Path(__file__).resolve().parent.parent / "configs/quench_smoke.yaml")
     assert cfg.model.n == 6
-    assert cfg.evolution.n_steps == 20
+    assert cfg.evolution.n_steps == 200

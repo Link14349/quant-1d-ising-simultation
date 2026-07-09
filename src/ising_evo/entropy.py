@@ -71,7 +71,7 @@ def reduced_density_matrix(
 
 
 def schmidt_spectrum(psi: torch.Tensor, subset: list[int], n: int | None = None) -> torch.Tensor:
-    """返回 ρ_A 的非零本征值(= Schmidt 系数平方),降序 float64。"""
+    """返回 ρ_A 的非零本征值(= Schmidt 系数平方),降序 float64,归一化为 Tr ρ=1。"""
     if n is None:
         n = int(round(math.log2(len(psi))))
     sites_a, sites_b, _ = _canonicalize_subset(n, subset)
@@ -82,15 +82,23 @@ def schmidt_spectrum(psi: torch.Tensor, subset: list[int], n: int | None = None)
     s = torch.linalg.svdvals(m)
     lam = (s ** 2).to(torch_dtype_float())
     lam = lam[lam > 1e-15]
-    return torch.sort(lam, descending=True).values
+    lam = torch.sort(lam, descending=True).values
+    tr = lam.sum()
+    if tr > 0:
+        lam = lam / tr
+    return lam
 
 
 def von_neumann(spectrum: torch.Tensor) -> float:
-    """von Neumann 熵 S_vN = −Σ λ log λ(自然对数)。"""
+    """von Neumann 熵 S_vN = −Σ λ log λ(自然对数);谱须非负且归一化。"""
     lam = spectrum[spectrum > 1e-15]
     if lam.numel() == 0:
         return 0.0
-    return (-torch.sum(lam * torch.log(lam))).item()
+    tr = lam.sum()
+    if tr > 0:
+        lam = lam / tr
+    s = (-torch.sum(lam * torch.log(lam))).item()
+    return max(0.0, s)
 
 
 def renyi(
@@ -112,13 +120,22 @@ def renyi(
 
     if alpha_is_trace:
         tr = float(spectrum_or_trace)
+        if alpha >= 1.0:
+            tr = min(tr, 1.0)
         tr = max(tr, 1e-300)
-        return math.log(tr) / (1.0 - alpha)
+        s = math.log(tr) / (1.0 - alpha)
+        return max(0.0, s)
 
     lam = spectrum_or_trace[spectrum_or_trace > 1e-15]  # type: ignore[union-attr]
-    tr = torch.sum(lam ** alpha).item()
-    tr = max(tr, 1e-300)
-    return math.log(tr) / (1.0 - alpha)
+    tr = lam.sum()
+    if tr > 0:
+        lam = lam / tr
+    tr_alpha = torch.sum(lam ** alpha).item()
+    if alpha >= 1.0:
+        tr_alpha = min(tr_alpha, 1.0)
+    tr_alpha = max(tr_alpha, 1e-300)
+    s = math.log(tr_alpha) / (1.0 - alpha)
+    return max(0.0, s)
 
 
 def tsallis(
@@ -135,11 +152,20 @@ def tsallis(
 
     if q_is_trace:
         tr = float(spectrum_or_trace)
-        return (1.0 - tr) / (1.0 - q)
+        if q >= 1.0:
+            tr = min(tr, 1.0)
+        s = (1.0 - tr) / (1.0 - q)
+        return max(0.0, s)
 
     lam = spectrum_or_trace[spectrum_or_trace > 1e-15]  # type: ignore[union-attr]
-    tr = torch.sum(lam ** q).item()
-    return (1.0 - tr) / (1.0 - q)
+    tr = lam.sum()
+    if tr > 0:
+        lam = lam / tr
+    tr_q = torch.sum(lam ** q).item()
+    if q >= 1.0:
+        tr_q = min(tr_q, 1.0)
+    s = (1.0 - tr_q) / (1.0 - q)
+    return max(0.0, s)
 
 
 def _build_einsum_subscripts(na: int, nb: int, alpha: int) -> str:
